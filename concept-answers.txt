@@ -1,0 +1,68 @@
+Q1. What is the difference between a Function Declaration and a Function Expression?
+A function declaration defines a function directly using the function keyword. A function expression creates a function and can assign it to a variable.
+
+// Function Declaration
+function add(a, b) {
+    return a + b;
+}
+
+// Function Expression
+const subtract = function(a, b) {
+    return a - b;
+};
+
+
+
+
+
+Function declarations can be called before their declaration, whereas function expressions assigned to const cannot be called before initialization.
+
+
+Q2. Why can a Function Declaration be called before its definition?
+Function declarations are fully hoisted. JavaScript makes the function and its implementation available before executing the statements in its scope. Therefore, it can be called before its definition.
+
+
+Q3. Are Function Expressions hoisted?
+Function expressions themselves are not hoisted with their implementations. The behaviour depends on the variable used to store them.
+Variable type	Calling before initialization
+var	TypeError
+let	ReferenceError
+const	ReferenceError
+
+
+
+Q4. How does hoisting differ for var, let and const?
+All three are hoisted. However, var is initialized with undefined, while let and const remain uninitialized in the Temporal Dead Zone until their declarations are executed.
+
+
+Q5. What is the Temporal Dead Zone?
+The Temporal Dead Zone is the period from the beginning of a variable's scope until its initialization. Accessing a let or const variable during this period produces a ReferenceError.
+Q6. Why does accessing var before initialization return undefined, while let and const throw an error?
+The var variable is automatically initialized with undefined before statement execution. However, let and const are not initialized until execution reaches their declarations. Therefore, accessing them earlier produces a ReferenceError.
+
+
+Q7. What is the difference between ReferenceError and TypeError?
+A ReferenceError occurs when an inaccessible or nonexistent variable is referenced.
+console.log(x);
+let x = 10;
+
+
+A TypeError occurs when an operation is performed on a value that does not support that operation.
+const x = 10;
+x = 20;
+
+
+Another example of TypeError:
+add(10, 20);
+
+var add = function(a, b) {
+    return a + b;
+};
+
+
+Here, add is initially undefined, and undefined cannot be called as a function.
+
+
+
+8. How to prepare your final submission
+According to your assignment PDF, you must submit JavaScript code, predictions, observed outputs and errors, and written answers to the concept-check questions.
